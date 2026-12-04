@@ -1,0 +1,158 @@
+-- Modified by Messihas and Momon for VPS Raid on 2026-11-30; see CHANGES.md. Upstream: OASIS 0.6.715.
+local _, hub = ...
+hub.ModuleLoader.RegisterBundledFile("VPSRaid_GroupsRaids", function(...)
+-- Modified for VPS Raid, an independent fork of OASIS 0.6.715 (2026-11-30).
+-- Oasis: boss locations in dungeon maps (x/y 0..1 per map = uiMapID).
+-- Source: JournalEncounter data of the WoW clients (via wago.tools), NPC IDs via Questie. Facts only (numbers/names).
+local ADDON, ns = ...
+ns.ModuleFile("VPSRaid_Dungeons", function()   -- Module Dungeons (can be disabled, see ModuleLoader.lua)
+ns.BossPos = {
+  wailingcaverns = {
+    { boss = "Lord Cobrahn", npc = 3669, x = 0.167, y = 0.568, map = 279 },
+    { boss = "Lady Anacondra", npc = 3671, x = 0.306, y = 0.430, map = 279 },
+    { boss = "Kresh", npc = 3653, x = 0.385, y = 0.361, map = 279 },
+    { boss = "Lord Pythas", npc = 3670, x = 0.191, y = 0.395, map = 279 },
+    { boss = "Skum", npc = 3674, x = 0.623, y = 0.744, map = 279 },
+    { boss = "Lord Serpentis", npc = 3673, x = 0.616, y = 0.539, map = 279 },
+    { boss = "Verdan the Everliving", npc = 5775, x = 0.555, y = 0.465, map = 279 },
+    { boss = "Mutanus the Devourer", npc = 3654, x = 0.346, y = 0.137, map = 279 },
+  },
+  deadmines = {
+    { boss = "Rhahk'Zor", npc = 644, x = 0.365, y = 0.612, map = 291 },
+    { boss = "Sneed", npc = 643, x = 0.502, y = 0.868, map = 291 },
+    { boss = "Gilnid", npc = 1763, x = 0.125, y = 0.759, map = 292 },
+    { boss = "Mr. Smite", npc = 646, x = 0.552, y = 0.254, map = 292 },
+    { boss = "Captain Greenskin", npc = 647, x = 0.608, y = 0.375, map = 292 },
+    { boss = "Edwin VanCleef", npc = 639, x = 0.608, y = 0.449, map = 292 },
+    { boss = "Cookie", npc = 645, x = 0.676, y = 0.402, map = 292 },
+  },
+  blackfathomdeeps = {
+    { boss = "Ghamoo-ra", npc = 4887, x = 0.333, y = 0.607, map = 221 },
+    { boss = "Lady Sarevess", npc = 4831, x = 0.112, y = 0.390, map = 221 },
+    { boss = "Gelihast", npc = 6243, x = 0.543, y = 0.564, map = 221 },
+    { boss = "Twilight Lord Kelris", npc = 4832, x = 0.524, y = 0.808, map = 222 },
+    { boss = "Old Serra'kis", npc = 4830, x = 0.587, y = 0.309, map = 223 },
+    { boss = "Aku'mai", npc = 4829, x = 0.855, y = 0.864, map = 222 },
+  },
+  gnomeregan = {
+    { boss = "Grubbis", npc = 7361, x = 0.779, y = 0.670, map = 226 },
+    { boss = "Viscous Fallout", npc = 7079, x = 0.760, y = 0.465, map = 227 },
+    { boss = "Electrocutioner 6000", npc = 6235, x = 0.243, y = 0.684, map = 227 },
+    { boss = "Crowd Pummeler 9-60", npc = 6229, x = 0.432, y = 0.883, map = 228 },
+    { boss = "Mekgineer Thermaplugg", npc = 7800, x = 0.311, y = 0.303, map = 229 },
+  },
+  razorfenkraul = {
+    { boss = "Aggem Thorncurse", npc = 4424, x = 0.802, y = 0.516, map = 301 },
+    { boss = "Death Speaker Jargba", npc = 4428, x = 0.873, y = 0.422, map = 301 },
+    { boss = "Overlord Ramtusk", npc = 4420, x = 0.571, y = 0.305, map = 301 },
+    { boss = "Agathelos the Raging", npc = 4422, x = 0.081, y = 0.689, map = 301 },
+    { boss = "Charlga Razorflank", npc = 4421, x = 0.217, y = 0.314, map = 301 },
+  },
+  razorfendowns = {
+    { boss = "Tuten'kash", npc = 7355, x = 0.594, y = 0.340, map = 300 },
+    { boss = "Mordresh Fire Eye", npc = 7357, x = 0.861, y = 0.467, map = 300 },
+    { boss = "Glutton", npc = 8567, x = 0.343, y = 0.668, map = 300 },
+    { boss = "Amnennar the Coldbringer", npc = 7358, x = 0.445, y = 0.605, map = 300 },
+  },
+  uldaman = {
+    { boss = "Revelosh", npc = 6910, x = 0.534, y = 0.725, map = 230 },
+    { boss = "Ironaya", npc = 7228, x = 0.373, y = 0.740, map = 230 },
+    { boss = "Obsidian Sentinel", npc = 7023, x = 0.289, y = 0.597, map = 230 },
+    { boss = "Ancient Stone Keeper", npc = 7206, x = 0.475, y = 0.441, map = 230 },
+    { boss = "Galgann Firehammer", npc = 7291, x = 0.268, y = 0.328, map = 230 },
+    { boss = "Grimlok", npc = 4854, x = 0.220, y = 0.256, map = 230 },
+    { boss = "Archaedas", npc = 2748, x = 0.553, y = 0.504, map = 231 },
+  },
+  zulfarrak = {
+    { boss = "Antu'sul", npc = 8127, x = 0.646, y = 0.277, map = 219 },
+    { boss = "Theka the Martyr", npc = 7272, x = 0.531, y = 0.262, map = 219 },
+    { boss = "Witch Doctor Zum'rah", npc = 7271, x = 0.443, y = 0.176, map = 219 },
+    { boss = "Hydromancer Velratha", npc = 7795, x = 0.336, y = 0.448, map = 219 },
+    { boss = "Gahz'rilla", npc = 7273, x = 0.281, y = 0.383, map = 219 },
+    { boss = "Chief Ukorz Sandscalp", npc = 7267, x = 0.422, y = 0.330, map = 219 },
+  },
+  maraudon = {
+    { boss = "Noxxion", npc = 13282, x = 0.362, y = 0.098, map = 280 },
+    { boss = "Razorlash", npc = 12258, x = 0.167, y = 0.344, map = 280 },
+    { boss = "Lord Vyletongue", npc = 12236, x = 0.378, y = 0.705, map = 280 },
+    { boss = "Celebras the Cursed", npc = 12225, x = 0.246, y = 0.143, map = 281 },
+    { boss = "Landslide", npc = 12203, x = 0.408, y = 0.488, map = 281 },
+    { boss = "Tinkerer Gizlock", npc = 13601, x = 0.510, y = 0.531, map = 280 },
+    { boss = "Rotgrip", npc = 13596, x = 0.414, y = 0.818, map = 281 },
+    { boss = "Princess Theradras", npc = 12201, x = 0.258, y = 0.789, map = 281 },
+  },
+  sunkentemple = {
+    { boss = "Avatar of Hakkar", npc = 8443, x = 0.243, y = 0.459, map = 220 },
+    { boss = "Jammal'an the Prophet", npc = 5710, x = 0.761, y = 0.459, map = 220 },
+    { boss = "Shade of Eranikus", npc = 5709, x = 0.671, y = 0.877, map = 220 },
+  },
+  blackrockdepths = {
+    { boss = "Lord Roccor", npc = 9025, x = 0.556, y = 0.670, map = 242 },
+    { boss = "High Interrogator Gerstahn", npc = 9018, x = 0.474, y = 0.922, map = 242 },
+    { boss = "Houndmaster Grebmar", npc = 9319, x = 0.535, y = 0.573, map = 242 },
+    { boss = "Pyromancer Loregrain", npc = 9024, x = 0.549, y = 0.949, map = 243 },
+    { boss = "Warder Stilgiss", npc = 9041, x = 0.602, y = 0.660, map = 243 },
+    { boss = "Fineous Darkvire", npc = 9056, x = 0.635, y = 0.211, map = 242 },
+    { boss = "Lord Incendius", npc = 9017, x = 0.564, y = 0.311, map = 242 },
+    { boss = "Bael'Gar", npc = 9016, x = 0.251, y = 0.535, map = 242 },
+    { boss = "General Angerforge", npc = 9033, x = 0.363, y = 0.824, map = 243 },
+    { boss = "Golem Lord Argelmach", npc = 8983, x = 0.365, y = 0.652, map = 243 },
+    { boss = "Phalanx", npc = 9502, x = 0.458, y = 0.565, map = 243 },
+    { boss = "Ambassador Flamelash", npc = 9156, x = 0.538, y = 0.486, map = 243 },
+    { boss = "Magmus", npc = 9938, x = 0.796, y = 0.119, map = 243 },
+    { boss = "Emperor Dagran Thaurissan", npc = 9019, x = 0.910, y = 0.119, map = 243 },
+  },
+  diremauleast = {
+    { boss = "Zevrim Thornhoof", npc = 11490, x = 0.575, y = 0.744, map = 240 },
+    { boss = "Hydrospawn", npc = 13280, x = 0.537, y = 0.715, map = 240 },
+    { boss = "Lethtendris", npc = 14327, x = 0.439, y = 0.482, map = 239 },
+    { boss = "Alzzin the Wildshaper", npc = 11492, x = 0.567, y = 0.289, map = 240 },
+  },
+  lbrs = {
+    { boss = "Highlord Omokk", npc = 9196, x = 0.387, y = 0.590, map = 252 },
+    { boss = "Shadow Hunter Vosh'gajin", npc = 9236, x = 0.553, y = 0.693, map = 251 },
+    { boss = "War Master Voone", npc = 9237, x = 0.525, y = 0.545, map = 250 },
+    { boss = "Mother Smolderweb", npc = 10596, x = 0.621, y = 0.741, map = 251 },
+    { boss = "Urok Doomhowl", npc = 10584, x = 0.455, y = 0.557, map = 253 },
+    { boss = "Quartermaster Zigris", npc = 9736, x = 0.540, y = 0.844, map = 254 },
+    { boss = "Halycon", npc = 10220, x = 0.380, y = 0.840, map = 254 },
+    { boss = "Gizrul the Slavener", npc = 10268, x = 0.395, y = 0.793, map = 254 },
+    { boss = "Overlord Wyrmthalak", npc = 9568, x = 0.575, y = 0.600, map = 255 },
+  },
+  diremaulnorth = {
+    { boss = "Guard Mol'dar", npc = 14326, x = 0.695, y = 0.760, map = 235 },
+    { boss = "Stomper Kreeg", npc = 14322, x = 0.612, y = 0.693, map = 235 },
+    { boss = "Guard Fengus", npc = 14321, x = 0.495, y = 0.781, map = 235 },
+    { boss = "Guard Slip'kik", npc = 14323, x = 0.266, y = 0.572, map = 235 },
+    { boss = "Captain Kromcrush", npc = 14325, x = 0.318, y = 0.506, map = 235 },
+    { boss = "Cho'Rush the Observer", npc = 14324, x = 0.320, y = 0.304, map = 235 },
+    { boss = "King Gordok", npc = 11501, x = 0.320, y = 0.229, map = 235 },
+  },
+  diremaulwest = {
+    { boss = "Tendris Warpwood", npc = 11489, x = 0.336, y = 0.537, map = 236 },
+    { boss = "Illyanna Ravenoak", npc = 11488, x = 0.204, y = 0.777, map = 236 },
+    { boss = "Magister Kalendris", npc = 11487, x = 0.339, y = 0.451, map = 237 },
+    { boss = "Immol'thar", npc = 11496, x = 0.350, y = 0.576, map = 238 },
+    { boss = "Prince Tortheldrin", npc = 11486, x = 0.623, y = 0.232, map = 238 },
+  },
+  stratmain = {
+    { boss = "Hearthsinger Forresten", npc = 10558, x = 0.605, y = 0.314, map = 317 },
+    { boss = "The Unforgiven", npc = 10516, x = 0.735, y = 0.205, map = 317 },
+    { boss = "Postmaster Malown", npc = 11143, x = 0.558, y = 0.684, map = 317 },
+    { boss = "Timmy the Cruel", npc = 10808, x = 0.500, y = 0.178, map = 317 },
+    { boss = "Balnazzar", npc = 10813, x = 0.205, y = 0.822, map = 317 },
+  },
+  stratservice = {
+    { boss = "Magistrate Barthilas", npc = 10435, x = 0.567, y = 0.162, map = 318 },
+    { boss = "Baroness Anastari", npc = 10436, x = 0.746, y = 0.469, map = 318 },
+    { boss = "Nerub'enkan", npc = 10437, x = 0.572, y = 0.461, map = 318 },
+    { boss = "Maleki the Pallid", npc = 10438, x = 0.675, y = 0.227, map = 318 },
+    { boss = "Ramstein the Gorger", npc = 10439, x = 0.456, y = 0.199, map = 318 },
+  },
+  ubrs = {
+    { boss = "Pyroguard Emberseer", npc = 9816, x = 0.303, y = 0.266, map = 255 },
+    { boss = "Solakar Flamewreath", npc = 10264, x = 0.366, y = 0.381, map = 255 },
+  },
+}
+end)
+end)

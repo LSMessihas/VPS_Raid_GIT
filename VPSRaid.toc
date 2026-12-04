@@ -1,0 +1,41 @@
+## Interface: 16001
+## Title: VPS Raid
+## Notes: Raid planning, preparation, tactics and loot for WoW Forever
+## Author: Messihas and Momon, based on OASIS by Oasis Addons
+## Version: 0.1.9-alpha
+## SavedVariables: VPSRaidDB
+## X-License: GPL-2.0
+## IconTexture: Interface\AddOns\VPSRaid\Media\raid-emblem-minimap
+
+Locale.lua
+Locales\ES.lua
+Core.lua
+Runtime.lua
+Group.lua
+SyncRules.lua
+Comm.lua
+Admin.lua
+UI\Kit.lua
+UI\Main.lua
+Data\DungeonData.lua
+Data\BossPos.lua
+Data\DungeonMaps.lua
+Data\BossTactics.lua
+Raid\BuffMonitor.lua
+Raid\BuffPage.lua
+Raid\LootPoints.lua
+Raid\RaidPlanner.lua
+Raid\Roster.lua
+Raid\RaidTime.lua
+Raid\Raid.lua
+Raid\LootMaster.lua
+Raid\RaidCheck.lua
+Raid\RaidBoard.lua
+Raid\Lockouts.lua
+Raid\RaidPrep.lua
+Raid\WipeReport.lua
+Raid\LootRules.lua
+Raid\SoftRes.lua
+Teams.lua
+UI\Administration.lua
+Start.lua
